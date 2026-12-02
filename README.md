@@ -25,8 +25,4 @@ Start with [Make your first mod](MAKING_MODS.md) and the [Hello Mod example](exa
 
 Run **Build-ModManager.ps1** from PowerShell in this directory. It uses the Windows .NET Framework compiler and produces a standalone executable. Publish the executable as a GitHub release asset. Keep the repository for source, examples, and documentation.
 
-## Publish on GitHub
 
-Use this folder as the source for the mod manager repository. Include **.gitignore**, **README.md**, **MAKING_MODS.md**, **MOD_FORMAT.md**, **Build-ModManager.ps1**, both bootstrap files, **desktop/**, and **examples/**. The built executable, release ZIPs, screenshots, legacy launcher, and local mods are ignored by Git.
-
-Attach **Explosiovania-Mod-Loader.zip**, **hello_mod.zip**, and **speed_hud.zip** to a GitHub release. The two mods are optional downloads.
