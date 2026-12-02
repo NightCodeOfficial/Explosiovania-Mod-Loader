@@ -1,0 +1,18 @@
+{
+  "id": "hello_mod",
+  "displayName": "Hello Mod",
+  "description": "Show a customizable greeting in the game.",
+  "author": "Community example",
+  "version": "1.0.0",
+  "category": "Visual",
+  "properties": {
+    "message": {
+      "type": "text",
+      "label": "Greeting",
+      "description": "Text to display in the upper-left corner.",
+      "default": "Hello, Explosiovania!",
+      "maxLength": 80,
+      "required": true
+    }
+  }
+}

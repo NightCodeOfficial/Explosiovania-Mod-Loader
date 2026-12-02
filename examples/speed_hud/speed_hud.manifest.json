@@ -1,0 +1,47 @@
+{
+  "id": "speed_hud",
+  "displayName": "Speed HUD",
+  "description": "Read horizontal speed and vertical velocity during a run.",
+  "author": "Explosiovania Mod Manager",
+  "version": "1.1.0",
+  "category": "Movement",
+  "properties": {
+    "show_vertical": {
+      "type": "boolean",
+      "label": "Vertical speed",
+      "description": "Display rising or falling velocity under horizontal speed.",
+      "default": true
+    },
+    "decimals": {
+      "type": "number",
+      "label": "Decimal precision",
+      "description": "Digits displayed after the decimal point.",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 3,
+      "step": 1
+    },
+    "location": {
+      "type": "dropdown",
+      "label": "Screen position",
+      "description": "Which corner the speed panel sits in.",
+      "default": "Top right",
+      "options": ["Top right", "Top left", "Bottom right", "Bottom left"]
+    },
+    "font_size": {
+      "type": "slider",
+      "label": "Text size",
+      "description": "Set the HUD text size in pixels.",
+      "default": 16,
+      "minimum": 12,
+      "maximum": 30,
+      "step": 1
+    },
+    "text_color": {
+      "type": "color",
+      "label": "Text color",
+      "description": "Color of the speed and vertical readouts.",
+      "default": "#E7EEF7"
+    }
+  }
+}
