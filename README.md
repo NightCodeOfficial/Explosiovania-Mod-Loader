@@ -1,6 +1,8 @@
 # Explosiovania Mod Manager
 
-Download **Explosiovania-Mod-Manager.exe** from the release and open it on Windows with Steam and Explosiovania installed. The manager starts with an empty mod list. Use **Settings → Locate Game** if Steam's game folder needs to be selected manually.
+Download **Explosiovania-Mod-Manager.exe** and open it on Windows with Steam and Explosiovania installed. [GitHub Releases](https://github.com/NightCodeOfficial/Explosiovania-Mod-Loader/releases)
+
+The manager starts with an empty mod list. Use **Settings → Locate Game** if Steam's game folder needs to be selected manually.
 
 ## Launch and manage mods
 
