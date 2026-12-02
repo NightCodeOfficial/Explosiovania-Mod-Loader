@@ -1,8 +1,18 @@
 # Explosiovania Mod Manager
 
-Download **Explosiovania-Mod-Manager.exe** and open it on Windows with Steam and Explosiovania installed. [v0.1.0 release and downloads](https://github.com/NightCodeOfficial/Explosiovania-Mod-Loader/releases/tag/v0.1.0)
+## Install and play with mods
 
-The manager starts with an empty mod list. Use **Settings → Locate Game** if Steam's game folder needs to be selected manually.
+You don't need to write code or install the Godot editor. You need Windows, Steam, and Explosiovania installed through Steam.
+
+1. Open [the latest GitHub release](https://github.com/NightCodeOfficial/Explosiovania-Mod-Loader/releases/latest). Under **Assets**, download `Explosiovania-Mod-Manager.exe` and open it. The **Source code** archives are not the Windows app.
+2. If the manager can't find the game, open **Settings → Locate Game**. In Steam, use **Manage → Browse local files** to find the folder containing `Explosiovania.exe` and `Explosiovania.pck`, then select that folder in the manager.
+3. Download a mod ZIP from a source you've checked and trust. For a first test, download `hello_mod.zip` from the same release page.
+4. In the manager, open **Installed Mods → Import Mod**. Select the mod ZIP without extracting it and make sure its card shows **Enabled**. For Hello Mod, choose **Configure**, type a greeting, and click **Save Settings**.
+5. Close the game if it's already running, then click **Start Modded**. Hello Mod should show your greeting in the upper-left corner. If it doesn't, check **Diagnostics → Open Game Log**.
+
+To play without mods, close the game and choose **Start Vanilla**. To turn off just one mod, disable it in **Installed Mods** and relaunch with **Start Modded**.
+
+> **Mod safety and compatibility:** I don't guarantee that any mod will work properly or be safe to install. This manager loads mods; it doesn't verify that their code is safe. Mods run code on your computer. You're responsible for verifying any mod before you install it. If you can't verify it or don't trust its source, don't install it.
 
 ## Launch and manage mods
 
@@ -24,5 +34,3 @@ Start with [Make your first mod](MAKING_MODS.md) and the [Hello Mod example](exa
 ## Build the manager
 
 Run **Build-ModManager.ps1** from PowerShell in this directory. It uses the Windows .NET Framework compiler and produces a standalone executable. Publish the executable as a GitHub release asset. Keep the repository for source, examples, and documentation.
-
-
