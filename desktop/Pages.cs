@@ -14,6 +14,7 @@ namespace ExplosiovaniaModManager
         private string search = "";
         private int filter;
         private int sort;
+        private bool managingMods;
 
         private InstalledMod[] Inventory()
         {
@@ -26,8 +27,9 @@ namespace ExplosiovaniaModManager
             var pageLayout = Page("Installed Mods", "Manage the mods available to this profile.",
                 Button("Open Mods Folder", () => Open(launcher.Mods), false, 145),
                 Button("Import Mod", ImportMod, true, 110));
-            var content = Table(1, 3, Theme.Background);
+            var content = Table(1, 4, Theme.Background);
             content.RowStyles.Add(new RowStyle(SizeType.Absolute, U(63)));
+            content.RowStyles.Add(new RowStyle(SizeType.Absolute, U(43)));
             content.RowStyles.Add(new RowStyle(SizeType.Absolute, U(31)));
             content.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             pageLayout.Controls.Add(content, 0, 1);
@@ -59,11 +61,22 @@ namespace ExplosiovaniaModManager
             var refresh = Button("Refresh", () => { RenderInstalled(); Status("Mod folder refreshed."); }, false, 87);
             refresh.Height = U(29);
             tools.Controls.Add(refresh, 3, 1);
+            ThemedButton manage = null;
+            manage = Button(managingMods ? "Done" : "Manage", () => {
+                managingMods = !managingMods;
+                manage.Text = managingMods ? "Done" : "Manage";
+                manage.Active = managingMods;
+                manage.Invalidate();
+                RenderInstalled();
+            }, false, 105);
+            manage.Active = managingMods;
+            tips.SetToolTip(manage, "Select a mod to show its delete action.");
+            content.Controls.Add(Actions(manage), 0, 1);
             installedCount = Label("", 9F, Theme.Muted, true);
             installedCount.AccessibleName = "Installed mod count";
-            content.Controls.Add(installedCount, 0, 1);
+            content.Controls.Add(installedCount, 0, 2);
             installedList = Stack(11);
-            content.Controls.Add(installedList, 0, 2);
+            content.Controls.Add(installedList, 0, 3);
             query.TextChanged += (sender, args) => { search = query.Text; Try(RenderInstalled); };
             ordering.SelectedIndexChanged += (sender, args) => { sort = ordering.SelectedIndex; Try(RenderInstalled); };
             enabled.SelectedIndexChanged += (sender, args) => { filter = enabled.SelectedIndex; Try(RenderInstalled); };
@@ -138,6 +151,22 @@ namespace ExplosiovaniaModManager
                 Theme.Error : result != null && result.State == "Loaded" ? Theme.Success : Theme.Muted);
             tips.SetToolTip(launchState, mod.ManifestError ?? (result == null ? "" : result.Detail));
             row.Controls.Add(launchState, 1, 3);
+            var menu = new ContextMenuStrip { BackColor = Theme.Surface, ForeColor = Theme.Text };
+            card.ContextMenuStrip = menu;
+            var delete = new ToolStripMenuItem("Delete…") { ForeColor = Theme.Error };
+            delete.Click += (sender, args) => BeginInvoke(new Action(() => Try(() => DeleteMod(mod))));
+            card.Disposed += (sender, args) => menu.Dispose();
+            if (managingMods)
+            {
+                menu.Items.Add(delete);
+                ThemedButton manage = null;
+                manage = Button("Actions", () => menu.Show(manage, 0, manage.Height), false, 102);
+                manage.AccessibleName = "Manage " + mod.Name;
+                MakeModCardClickable(card, menu);
+                row.Controls.Add(Actions(manage), 2, 3);
+                return card;
+            }
+
             var toggle = new Toggle { Checked = profile.IsEnabled(mod.Filename), AccessibleName = "Enable " + mod.Name,
                 Size = new Size(U(47), U(26)), Anchor = AnchorStyles.Right, Margin = Padding.Empty };
             var toggleLabel = Label(toggle.Checked ? "Enabled" : "Disabled", 9F, Theme.Muted);
@@ -166,17 +195,41 @@ namespace ExplosiovaniaModManager
             };
             var configure = Button("Configure", () => { configFilename = mod.Filename; advanced = false; ShowPage("Configuration"); }, false, 102);
             var actions = Actions(configure);
-            var menu = new ContextMenuStrip { BackColor = Theme.Surface, ForeColor = Theme.Text };
             menu.Items.Add("Open mods folder", null, (sender, args) => Try(() => Open(launcher.Mods)));
             menu.Items.Add("Copy mod ID", null, (sender, args) => Try(() => { Clipboard.SetText(mod.Id); Status("Mod ID copied."); }));
             menu.Items.Add("View diagnostics", null, (sender, args) => ShowPage("Diagnostics"));
-            card.Disposed += (sender, args) => menu.Dispose();
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add(delete);
             ThemedButton more = null;
             more = Button("…", () => menu.Show(more, 0, more.Height), false, 43);
             more.AccessibleName = "More actions for " + mod.Name;
             actions.Controls.Add(more);
             row.Controls.Add(actions, 2, 3);
             return card;
+        }
+
+        private static void MakeModCardClickable(Control control, ContextMenuStrip menu)
+        {
+            control.Cursor = Cursors.Hand;
+            control.MouseClick += (sender, args) => {
+                if (args.Button == MouseButtons.Left) menu.Show(control, args.Location);
+            };
+            foreach (Control child in control.Controls) MakeModCardClickable(child, menu);
+        }
+
+        private void DeleteMod(InstalledMod mod)
+        {
+            if (runningProfile != null)
+            {
+                Status("Close the modded game before deleting a mod.", true);
+                return;
+            }
+            if (MessageBox.Show(this, "Delete " + mod.Name + " from the shared mod folder?\n\n" +
+                "This removes the mod from all profiles. Saved profile settings are kept.", "Delete mod",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            try { ModCatalog.Delete(launcher.Mods, mod.Filename); }
+            finally { RenderInstalled(); }
+            Status("Deleted " + mod.Name + ".");
         }
 
         private void ImportMod()

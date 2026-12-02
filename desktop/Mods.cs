@@ -304,6 +304,43 @@ namespace ExplosiovaniaModManager
             }
         }
 
+        internal static void Delete(string mods, string filename)
+        {
+            if (String.IsNullOrEmpty(filename) || filename != Path.GetFileName(filename) || !Launcher.IsMod(filename))
+                throw new IOException("Choose a mod installed in the mods folder.");
+            var path = Path.Combine(mods, filename);
+            if (!File.Exists(path)) return;
+
+            var id = Path.GetFileNameWithoutExtension(filename);
+            var files = new List<string> { path };
+            var sharedSidecars = Directory.EnumerateFiles(mods).Any(other => Launcher.IsMod(other) &&
+                !Path.GetFileName(other).Equals(filename, StringComparison.OrdinalIgnoreCase) &&
+                Path.GetFileNameWithoutExtension(other).Equals(id, StringComparison.OrdinalIgnoreCase));
+            if (!sharedSidecars)
+                files.AddRange(Sidecars(id, null).Select(name => Path.Combine(mods, name)).Where(File.Exists));
+
+            var staging = Path.Combine(mods, "_delete_" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(staging);
+            var moved = new List<string>();
+            try
+            {
+                foreach (var file in files)
+                {
+                    File.Move(file, Path.Combine(staging, Path.GetFileName(file)));
+                    moved.Add(file);
+                }
+            }
+            catch
+            {
+                foreach (var file in moved.AsEnumerable().Reverse())
+                    File.Move(Path.Combine(staging, Path.GetFileName(file)), file);
+                Directory.Delete(staging);
+                throw;
+            }
+            foreach (var file in moved) File.Delete(Path.Combine(staging, Path.GetFileName(file)));
+            Directory.Delete(staging);
+        }
+
         private static IEnumerable<string> Sidecars(string id, string icon)
         {
             yield return id + ".manifest.json";

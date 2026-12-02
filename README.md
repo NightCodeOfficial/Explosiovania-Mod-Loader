@@ -19,6 +19,7 @@ To play without mods, close the game and choose **Start Vanilla**. To turn off j
 - **Start Modded** asks Steam to start Explosiovania with the active profile's enabled mods. Each card shows what the game reported on that profile's last launch.
 - **Start Vanilla** opens the regular Steam launch with your Steam save profile.
 - **Installed Mods** has search, sorting, filtering, enable toggles, and local mod import. **Open Mods Folder** opens the shared mod files directory. Imported and drop-in mods contain executable code. Use files from developers you trust.
+- To uninstall a mod, select **Manage** and click its card, or open its **…** menu. Choose **Delete** and confirm. This removes the mod from the shared folder across all profiles. Saved profile settings are kept for reinstalls.
 - **Configuration** shows graphical settings for the selected mod. **Advanced JSON** is available for direct edits and nested settings. **Validate** checks syntax and manifest constraints. Use **Save Settings** or **Ctrl+S** to save for the next modded launch.
 - **Profiles** can create, rename, duplicate, import, and export profiles. Switch profiles in the sidebar. Unsaved editor drafts persist while navigating the manager during the current session.
 - **Diagnostics** shows per-mod launch results for the active profile. **Open Game Log** opens the technical output.
