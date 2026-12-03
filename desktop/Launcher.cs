@@ -45,7 +45,7 @@ namespace ExplosiovaniaModManager
     {
         public string GameDirectory { get; set; }
         public string[] DisabledMods { get; set; }
-        public bool CaptureCompatibility { get; set; }
+        public bool DisableCaptureCompatibility { get; set; }
     }
 
     internal sealed class Launcher
@@ -75,7 +75,7 @@ namespace ExplosiovaniaModManager
                 : new LauncherSettings();
             if (settings == null) throw new IOException("Launcher settings are empty: " + SettingsFile);
             GameDirectory = IsGameDirectory(settings.GameDirectory) ? settings.GameDirectory : FindGameDirectory();
-            CaptureCompatibility = settings.CaptureCompatibility;
+            CaptureCompatibility = !settings.DisableCaptureCompatibility;
             Profiles = new Profiles(Path.Combine(Profile, "profiles.json"), settings.DisabledMods, Mods);
         }
 
@@ -84,7 +84,7 @@ namespace ExplosiovaniaModManager
             WriteText(SettingsFile, json.Serialize(new LauncherSettings
             {
                 GameDirectory = GameDirectory,
-                CaptureCompatibility = CaptureCompatibility
+                DisableCaptureCompatibility = !CaptureCompatibility
             }));
         }
 

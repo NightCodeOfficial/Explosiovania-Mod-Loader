@@ -35,7 +35,7 @@ func _boot() -> void:
 		disabled = session.get("disabled", [])
 		overrides = session.get("configs", {})
 		steam_session = true
-		capture_compatibility = bool(session.get("capture_compatibility", false))
+		capture_compatibility = bool(session.get("capture_compatibility", true))
 	print("[Mods] Profile: ", user_directory)
 	if mods_dir.is_empty() or not DirAccess.dir_exists_absolute(mods_dir):
 		push_warning("[Mods] Mods directory unavailable.")

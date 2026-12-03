@@ -23,7 +23,7 @@ To play without mods, close the game and choose **Start Vanilla**. To turn off j
 - **Configuration** shows graphical settings for the selected mod. **Advanced JSON** is available for direct edits and nested settings. **Validate** checks syntax and manifest constraints. Use **Save Settings** or **Ctrl+S** to save for the next modded launch.
 - **Profiles** can create, rename, duplicate, import, and export profiles. Switch profiles in the sidebar. Unsaved editor drafts persist while navigating the manager during the current session.
 - **Diagnostics** shows per-mod launch results for the active profile. **Open Game Log** opens the technical output.
-- Turn on **Settings → OBS compatibility** to run the next modded session in borderless fullscreen with a 60 FPS cap. It applies for the session without writing either override to the game's preferences.
+- Modded sessions use **OBS compatibility** by default. It runs the game in borderless fullscreen with a 60 FPS cap for the session. To use your saved display settings instead, turn it off in **Settings**.
 
 On the first modded launch, the manager copies existing saves into empty modded slots. If you used an older manager, its modded saves take priority. Profiles share installed mods and modded save slots. Enabled states, settings, and launch logs are separate for each profile. Profile exports contain settings and enabled states for use with the same installed mods.
 
