@@ -45,6 +45,7 @@ namespace ExplosiovaniaModManager
     {
         public string GameDirectory { get; set; }
         public string[] DisabledMods { get; set; }
+        public bool CaptureCompatibility { get; set; }
     }
 
     internal sealed class Launcher
@@ -62,6 +63,7 @@ namespace ExplosiovaniaModManager
         internal string SettingsFile { get { return Path.Combine(Profile, "launcher.json"); } }
         internal readonly Profiles Profiles;
         internal string GameDirectory;
+        internal bool CaptureCompatibility;
 
         internal Launcher(string localAppData, string roamingAppData)
         {
@@ -73,6 +75,7 @@ namespace ExplosiovaniaModManager
                 : new LauncherSettings();
             if (settings == null) throw new IOException("Launcher settings are empty: " + SettingsFile);
             GameDirectory = IsGameDirectory(settings.GameDirectory) ? settings.GameDirectory : FindGameDirectory();
+            CaptureCompatibility = settings.CaptureCompatibility;
             Profiles = new Profiles(Path.Combine(Profile, "profiles.json"), settings.DisabledMods, Mods);
         }
 
@@ -80,7 +83,8 @@ namespace ExplosiovaniaModManager
         {
             WriteText(SettingsFile, json.Serialize(new LauncherSettings
             {
-                GameDirectory = GameDirectory
+                GameDirectory = GameDirectory,
+                CaptureCompatibility = CaptureCompatibility
             }));
         }
 
@@ -217,7 +221,8 @@ namespace ExplosiovaniaModManager
             {
                 mods = Mods.Replace('\\', '/'),
                 disabled = active.Disabled.Select(name => name.ToLowerInvariant()).ToArray(),
-                configs = snapshot
+                configs = snapshot,
+                capture_compatibility = CaptureCompatibility
             }));
             if (File.Exists(log)) File.Delete(log);
             return new ProcessStartInfo

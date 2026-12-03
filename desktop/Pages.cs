@@ -349,6 +349,18 @@ namespace ExplosiovaniaModManager
                 Button("Open Mods Folder", () => Open(launcher.Mods), false, 145)));
             stack.Controls.Add(SettingCard("Launcher data", "Profiles, logs and a separate modded save folder.",
                 Button("Open Data Folder", () => Open(launcher.Profile), false, 145)));
+            var capture = new Toggle { Checked = launcher.CaptureCompatibility, AccessibleName = "OBS compatibility",
+                Size = new Size(U(47), U(26)), Margin = new Padding(0, U(5), U(8), 0) };
+            var captureStatus = Label(capture.Checked ? "Enabled" : "Disabled", 9F, Theme.Muted);
+            captureStatus.Size = new Size(U(100), U(37));
+            capture.CheckedChanged += (sender, args) => Try(() => {
+                launcher.CaptureCompatibility = capture.Checked;
+                launcher.SaveSettings();
+                captureStatus.Text = capture.Checked ? "Enabled" : "Disabled";
+                Status("OBS compatibility applies on the next modded launch.");
+            });
+            stack.Controls.Add(SettingCard("OBS compatibility", "Use borderless fullscreen and cap modded sessions at 60 FPS.",
+                capture, captureStatus));
         }
 
         private Control SettingCard(string title, string detail, params Control[] controls)
