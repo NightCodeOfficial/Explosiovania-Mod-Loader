@@ -359,7 +359,7 @@ namespace ExplosiovaniaModManager
                 captureStatus.Text = capture.Checked ? "Enabled" : "Disabled";
                 Status("OBS compatibility applies on the next modded launch.");
             });
-            stack.Controls.Add(SettingCard("OBS compatibility", "Use borderless fullscreen and cap modded sessions at 60 FPS.",
+            stack.Controls.Add(SettingCard("OBS compatibility", "Use borderless fullscreen and pace frames for the current display.",
                 capture, captureStatus));
         }
 

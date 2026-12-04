@@ -100,9 +100,22 @@ func _read_preferences(path: String) -> Dictionary:
 	return data if data is Dictionary else {}
 
 func _apply_capture_mode() -> void:
-	if DisplayServer.get_name() != "headless" and DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	Engine.max_fps = mini(Engine.max_fps, 60) if Engine.max_fps > 0 else 60
+	var refresh := -1.0
+	if DisplayServer.get_name() != "headless":
+		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		refresh = DisplayServer.screen_get_refresh_rate(DisplayServer.window_get_current_screen())
+	var target := _capture_fps_for_refresh(refresh)
+	Engine.max_fps = mini(Engine.max_fps, target) if Engine.max_fps > 0 else target
+
+func _capture_fps_for_refresh(refresh: float) -> int:
+	if not is_finite(refresh) or refresh <= 0.0:
+		return 60
+	# Use whole refresh intervals, keeping the target at or above 60 when possible.
+	# Round nominal rates first so a 59.94 Hz or 119.88 Hz display still targets 60.
+	var nominal := roundi(refresh)
+	var interval := maxi(1, floori(nominal / 60.0))
+	return maxi(1, ceili(float(nominal) / interval))
 
 func _load_mods(directory: String, disabled: Array, overrides: Dictionary) -> void:
 	var entry_points: Dictionary[String, Dictionary] = {}
